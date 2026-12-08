@@ -54,12 +54,7 @@
 ### 3.5 이미지 분류 실행
 ![추론 실행 명령어와 img1 결과](images/07_result_img1.png)
 
-이미지 분류를 수행하기 위해 `inference.py`를 다음 옵션으로 실행하였다.
-
-```
-python inference.py --data-dir ./images --model mobilenetv3_large_100 --pretrained --device cpu --topk 5
---workers 0 --batch-size 1
-```
+위 실행 화면은 `inference.py`를 실행하여 이미지 분류를 수행한 결과이다. 실행 명령어에 사용된 각 옵션의 의미는 다음과 같다.
 
 각 옵션의 의미는 다음과 같다. `--data-dir ./images`는 분류할 이미지가 저장된 폴더를 지정하고, `--model mobilenetv3_large_100`은 사용할 이미지 분류 모델을 선택한다. `--pretrained`는 사전 학습된 가중치를 사용하도록 설정하며, `--device cpu`는 CPU를 이용하여 실행하도록 지정한다. `--topk 5`는 예측 확률이 높은 상위 5개의 결과를 출력하도록 설정한다. `--workers 0`은 데이터 로딩에 별도의 작업 프로세스를 사용하지 않도록 하고, `--batch-size 1`은 한 번에 이미지 한 장씩 처리하도록 설정한 것이다.
 
@@ -86,7 +81,7 @@ img4는 sports car가 92.64%의 확률로 가장 높게 예측되었다. 반면 
 | img4 | sports car | sports car, sport car | 92.64% | 일치 |
 | img5 | Egyptian cat | Mexican hairless | 28.21% | 불일치 |
 
-새로 수집한 이미지 5장을 mobilenetv3_large_100 모델로 분류한 결과, img1부터 img4까지는 검색에 사용한 클래스가 Top-1로 예측되었고 확률도 90% 이상으로 높았다. 반면 img5는 검색어인 Egyptian cat이 Top-1이 아니라 2위(8.21%)로 나왔고, 1위는 개 품종인 Mexican hairless(28.21%)였다. Top-5에도 Boston bull, toy terrier, Italian greyhound 등 대부분 개 품종이 포함되어, 이 이미지에서는 모델이 고양이와 개 품종을 구분하지 못하고 혼동했음을 확인할 수 있다.
+분류 결과, img1부터 img4까지는 검색에 사용한 클래스가 Top-1으로 예측되었다. 반면 img5는 검색어인 Egyptian cat 대신 Mexican hairless가 가장 높은 확률로 예측되었다. 또한 Top-5 결과에 개 품종이 다수 포함되어 모델이 해당 이미지를 개 품종으로 혼동했음을 확인할 수 있었다.
 
 ## 4. 결과 고찰
 이번 실습에서는 `conda create`와 `conda activate`를 통해 독립적인 가상환경을 생성하고 활성화하였으며, `git clone`으로 오픈소스 프로젝트를 복제하고 `pip install -r requirements.txt`로 필요한 패키지를 설치하였다. 이를 통해 각 명령어의 기능과 오픈소스 프로젝트를 실행하기 위한 기본적인 작업 순서를 확인할 수 있었다.
