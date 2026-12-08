@@ -57,8 +57,7 @@
 이미지 분류를 수행하기 위해 `inference.py`를 다음 옵션으로 실행하였다.
 
 ```
-python inference.py --data-dir ./images --model mobilenetv3_large_100 --pretrained --device cpu --topk 5
- --workers 0 --batch-size 1
+python inference.py --data-dir ./images --model mobilenetv3_large_100 --pretrained --device cpu --topk 5 --workers 0 --batch-size 1
 ```
 
 각 옵션의 의미는 다음과 같다. `--data-dir ./images`는 분류할 이미지가 저장된 폴더를 지정하고, `--model mobilenetv3_large_100`은 사용할 이미지 분류 모델을 선택한다. `--pretrained`는 사전 학습된 가중치를 사용하도록 설정하며, `--device cpu`는 CPU를 이용하여 실행하도록 지정한다. `--topk 5`는 예측 확률이 높은 상위 5개의 결과를 출력하도록 설정한다. `--workers 0`은 데이터 로딩에 별도의 작업 프로세스를 사용하지 않도록 하고, `--batch-size 1`은 한 번에 이미지 한 장씩 처리하도록 설정한 것이다.
